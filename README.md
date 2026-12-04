@@ -4,6 +4,8 @@
 
 Estúdio digital para a numeróloga, taróloga e terapeuta quântica **Nádia Freitas** ([@nadiafreitasnumerologia](https://www.instagram.com/nadiafreitasnumerologia)). Reúne num só painel a agenda online, a sala de atendimento e as ferramentas que ela usa nas consultas: Tarot, Numerologia Pitagórica e Mesa Radiônica, além da gestão de consulentes, eventos e feedbacks.
 
+**Demo:** https://renanfrontend.github.io/nadia-freitas-plataforma/
+
 ## Stack
 
 | Camada | Tecnologia |
@@ -12,7 +14,7 @@ Estúdio digital para a numeróloga, taróloga e terapeuta quântica **Nádia Fr
 | Gráficos | Recharts (barras e radar) |
 | Linguagem | TypeScript 5 em modo `strict` |
 | Build | Vite 5 |
-| Deploy | Vercel (estático) |
+| Deploy | GitHub Pages via GitHub Actions |
 
 ## Módulos
 
@@ -37,7 +39,9 @@ npm run preview
 
 ## Deploy
 
-Importe o repositório na [Vercel](https://vercel.com). O Vite é detectado sozinho: comando `npm run build`, saída `dist`.
+Cada push na `main` publica no GitHub Pages (branch `gh-pages`) pelo workflow `.github/workflows/deploy.yml`, que gera o build com `BASE_PATH=/nadia-freitas-plataforma/`.
+
+Para outro host, como a Vercel, basta importar o repositório: sem `BASE_PATH`, o build usa a raiz `/`.
 
 ## Limitações conhecidas
 
