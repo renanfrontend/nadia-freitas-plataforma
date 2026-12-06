@@ -1,10 +1,16 @@
-# Plataforma Holística — Nádia Freitas
+# Lunária · Plataforma Holística
 
 ![Painel da plataforma com o Painel Geral e a Mesa de Tarot mostrando uma tiragem de três cartas](docs/banner.png)
 
-Estúdio digital para a numeróloga, taróloga e terapeuta quântica **Nádia Freitas** ([@nadiafreitasnumerologia](https://www.instagram.com/nadiafreitasnumerologia)). Reúne num só painel a agenda online, a sala de atendimento e as ferramentas que ela usa nas consultas: Tarot, Numerologia Pitagórica e Mesa Radiônica, além da gestão de consulentes, eventos e feedbacks.
+Estúdio digital **white-label** para numerólogas, tarólogas e terapeutas holísticas. Reúne num só painel a agenda online, a sala de atendimento e as ferramentas usadas nas consultas: Tarot, Numerologia Pitagórica e Mesa Radiônica, além da gestão de consulentes, eventos e feedbacks.
 
-**Demo:** https://renanfrontend.github.io/nadia-freitas-plataforma/
+A demonstração usa a marca fictícia **Lunária**, com a terapeuta fictícia **Helena Duarte**. Nomes, contatos, eventos e depoimentos são dados de exemplo.
+
+**Demo:** https://renanfrontend.github.io/lunaria-plataforma-holistica/
+
+## White-label
+
+Toda a identidade da profissional fica em [`src/config/brand.ts`](src/config/brand.ts), um objeto tipado com `as const satisfies PractitionerBrand`: nome, monograma, handle, frase de posicionamento, resumo dos serviços, link de checkout e meio de pagamento principal. Para entregar a plataforma a outra profissional, basta trocar esse objeto; nenhum componente tem texto de marca fixo.
 
 ## Stack
 
@@ -39,7 +45,7 @@ npm run preview
 
 ## Deploy
 
-Cada push na `main` publica no GitHub Pages (branch `gh-pages`) pelo workflow `.github/workflows/deploy.yml`, que gera o build com `BASE_PATH=/nadia-freitas-plataforma/`.
+Cada push na `main` publica no GitHub Pages (branch `gh-pages`) pelo workflow `.github/workflows/deploy.yml`, que gera o build com `BASE_PATH=/<nome-do-repositório>/`, lido de `github.event.repository.name`. Assim o deploy continua certo mesmo se o repositório for renomeado.
 
 Para outro host, como a Vercel, basta importar o repositório: sem `BASE_PATH`, o build usa a raiz `/`.
 
@@ -55,6 +61,7 @@ Este é um protótipo navegável só de front-end:
 
 - [ ] Back-end com autenticação e banco de dados (Supabase), com regras de acesso por consulente para os prontuários, que são dados sensíveis pela LGPD.
 - [ ] Videochamada real na Sala de Consulta.
+- [ ] Tema visual (cores e tipografia) também no `brand.ts`, para completar o white-label.
 - [ ] Agendamento público com pagamento integrado e confirmação pelo WhatsApp.
 - [ ] Separar `App.tsx` (3,2 mil linhas) em módulos por feature, com regras de cálculo em uma camada de domínio testada. Carregar cada módulo sob demanda (`React.lazy`) para reduzir o bundle inicial, hoje em cerca de 660 kB.
 

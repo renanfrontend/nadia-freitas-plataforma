@@ -56,6 +56,7 @@ import {
   PolarRadiusAxis,
   Radar,
 } from 'recharts';
+import { BRAND, CHECKOUT_DISPLAY, SIGNATURE, type PaymentSource } from './config/brand';
 
 // ============================================================================
 // DOMAIN TYPES (Strict TypeScript — zero `any`)
@@ -111,7 +112,7 @@ interface Appointment {
   time: string; // HH:mm
   durationMin: number;
   channel: 'Vídeo Online' | 'Áudio / WhatsApp';
-  paymentSource: 'Kiwify' | 'Pix Direto';
+  paymentSource: PaymentSource;
   status: AppointmentStatus;
   focusNote: string;
 }
@@ -390,7 +391,7 @@ const SPREAD_CONFIGS: Record<SpreadType, { label: string; subtitle: string; posi
   },
   padroes: {
     label: 'Padrões Repetitivos (3 Cartas)',
-    subtitle: 'Alinhado à bio: o que se repete e o que precisa mudar',
+    subtitle: 'O que se repete e o que precisa mudar',
     positions: ['Padrão que se Repete', 'Energia Atual', 'O que Precisa Mudar'],
   },
   desbloqueio: {
@@ -488,7 +489,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [
     time: '14:00',
     durationMin: 60,
     channel: 'Vídeo Online',
-    paymentSource: 'Kiwify',
+    paymentSource: BRAND.primaryPaymentSource,
     status: 'Confirmado',
     focusNote: 'Leitura de decisões profissionais e encerramento do ano pessoal 9.',
   },
@@ -501,7 +502,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [
     time: '16:30',
     durationMin: 75,
     channel: 'Vídeo Online',
-    paymentSource: 'Kiwify',
+    paymentSource: BRAND.primaryPaymentSource,
     status: 'Confirmado',
     focusNote: 'Harmonização afetiva e limpeza de energias que não quer levar para 2027.',
   },
@@ -527,7 +528,7 @@ const INITIAL_APPOINTMENTS: Appointment[] = [
     time: '10:00',
     durationMin: 90,
     channel: 'Vídeo Online',
-    paymentSource: 'Kiwify',
+    paymentSource: BRAND.primaryPaymentSource,
     status: 'Confirmado',
     focusNote: 'Numerologia + Tarot + alinhamento na Mesa Quântica.',
   },
@@ -535,24 +536,24 @@ const INITIAL_APPOINTMENTS: Appointment[] = [
 
 const INITIAL_EVENTS: HolisticEvent[] = [
   {
-    id: 'ev-jk',
-    title: 'Ativação Presencial — Hector Albertazzi (Shopping JK Iguatemi)',
+    id: 'ev-loja-1',
+    title: 'Ativação Presencial — Boutique Âmbar (Unidade Centro)',
     date: '2026-12-10 • 14:00 às 20:00',
     format: 'Presencial • Ação em Loja (Parceria 10 anos)',
     enrolled: 18,
     capacity: 24,
     status: 'Inscrições Abertas',
-    description: 'Atendimentos rápidos de Numerologia e Tarot para clientes convidadas na boutique Hector Albertazzi — JK Iguatemi.',
+    description: 'Atendimentos rápidos de Numerologia e Tarot para clientes convidadas na Boutique Âmbar — Unidade Centro.',
   },
   {
-    id: 'ev-ibi',
-    title: 'Ativação Presencial — Hector Albertazzi (Shopping Ibirapuera)',
+    id: 'ev-loja-2',
+    title: 'Ativação Presencial — Boutique Âmbar (Unidade Jardim Sul)',
     date: '2026-12-12 • 14:00 às 20:00',
     format: 'Presencial • Ação em Loja (Parceria 10 anos)',
     enrolled: 15,
     capacity: 24,
     status: 'Inscrições Abertas',
-    description: 'Sessões express de previsões 2027 (Numerologia + Tarot) no evento de fim de ano da marca no Shopping Ibirapuera.',
+    description: 'Sessões express de previsões 2027 (Numerologia + Tarot) no evento de fim de ano da Boutique Âmbar — Unidade Jardim Sul.',
   },
   {
     id: 'ev-1',
@@ -591,7 +592,7 @@ const INITIAL_FEEDBACKS: ClientFeedback[] = [
     clientName: 'Camila R.',
     service: 'Mesa Radiônica',
     date: '2026-11-20',
-    quote: 'Senti uma leveza imediata depois da Mesa Quântica. A condução da Nádia é acolhedora, profunda e muito pé no chão.',
+    quote: 'Senti uma leveza imediata depois da Mesa Quântica. A condução da Helena é acolhedora, profunda e muito pé no chão.',
     rating: 5,
     featured: true,
   },
@@ -701,7 +702,7 @@ export default function App() {
     time: '15:00',
     durationMin: 60,
     channel: 'Vídeo Online' as 'Vídeo Online' | 'Áudio / WhatsApp',
-    paymentSource: 'Kiwify' as 'Kiwify' | 'Pix Direto',
+    paymentSource: BRAND.primaryPaymentSource as PaymentSource,
     focusNote: '',
   });
 
@@ -915,7 +916,7 @@ export default function App() {
 
   const handleCopyRoomSummary = () => {
     if (!activeClient) return;
-    const text = `✨ Resumo do Atendimento — Nádia Freitas (@nadiafreitasnumerologia)\nConsulente: ${activeClient.name}\nModalidade: ${activeServiceInRoom}\nNotas & Orientações: ${roomNotes}${
+    const text = `✨ Resumo do Atendimento — ${SIGNATURE}\nConsulente: ${activeClient.name}\nModalidade: ${activeServiceInRoom}\nNotas & Orientações: ${roomNotes}${
       quickRoomCard
         ? `\nCarta de Conselho: ${quickRoomCard.card.name} — ${quickRoomCard.card.advice}`
         : ''
@@ -1019,7 +1020,7 @@ export default function App() {
           d.isReversed ? ' (Invertida)' : ''
         }\n  ${d.isReversed ? d.card.reversed : d.card.upright}\n  Conselho: ${d.card.advice}`
     );
-    const full = `🔮 Leitura de Tarot — Nádia Freitas (@nadiafreitasnumerologia)\nPergunta: ${tarotQuestion}\n\n${lines.join('\n\n')}${
+    const full = `🔮 Leitura de Tarot — ${SIGNATURE}\nPergunta: ${tarotQuestion}\n\n${lines.join('\n\n')}${
       tarotSynthesis.trim() ? `\n\n✨ Síntese Terapêutica: ${tarotSynthesis.trim()}` : ''
     }`;
     copyTextSafely(full);
@@ -1055,7 +1056,7 @@ export default function App() {
   const handleCopyNumerology = () => {
     const lp = NUMBER_MEANINGS[numerologyResult.lifePath];
     const py = NUMBER_MEANINGS[numerologyResult.personalYear];
-    const text = `✨ Mapa Numerológico — Nádia Freitas (@nadiafreitasnumerologia)\nNome: ${numName}\nNascimento: ${formatDateBr(numBirthDate)}\n• Caminho de Vida: ${numerologyResult.lifePath} (${lp?.title ?? ''})\n• Expressão: ${numerologyResult.expression} | Motivação: ${numerologyResult.soulUrge} | Impressão: ${numerologyResult.personality}\n• Ano Pessoal ${numTargetYear}: ${numerologyResult.personalYear} (${py?.title ?? ''})\n• Mês Pessoal (${numTargetMonth}/${numTargetYear}): ${numerologyResult.personalMonth}\n• Padrões/Lições Cármicas: ${
+    const text = `✨ Mapa Numerológico — ${SIGNATURE}\nNome: ${numName}\nNascimento: ${formatDateBr(numBirthDate)}\n• Caminho de Vida: ${numerologyResult.lifePath} (${lp?.title ?? ''})\n• Expressão: ${numerologyResult.expression} | Motivação: ${numerologyResult.soulUrge} | Impressão: ${numerologyResult.personality}\n• Ano Pessoal ${numTargetYear}: ${numerologyResult.personalYear} (${py?.title ?? ''})\n• Mês Pessoal (${numTargetMonth}/${numTargetYear}): ${numerologyResult.personalMonth}\n• Padrões/Lições Cármicas: ${
       numerologyResult.karmicLessons.length > 0
         ? numerologyResult.karmicLessons.join(', ')
         : 'Equilíbrio completo (1 a 9)'
@@ -1213,8 +1214,8 @@ export default function App() {
             <Sparkles className="w-4 h-4" />
           </div>
           <div>
-            <p className="text-sm font-semibold leading-tight">Nádia Freitas</p>
-            <p className="text-[11px] text-[#75675B]">@nadiafreitasnumerologia</p>
+            <p className="text-sm font-semibold leading-tight">{BRAND.practitionerName}</p>
+            <p className="text-[11px] text-[#75675B]">{BRAND.socialHandle}</p>
           </div>
         </div>
         <button
@@ -1249,15 +1250,15 @@ export default function App() {
                 </div>
                 <div className="min-w-0">
                   <h1 className="text-sm font-semibold tracking-tight text-[#3A2C22] truncate">
-                    Nádia Freitas
+                    {BRAND.practitionerName}
                   </h1>
                   <p className="text-[11px] text-[#75675B] truncate">
-                    Numerologia • Tarot • Mesa
+                    {BRAND.specialtiesShort}
                   </p>
                 </div>
               </div>
               <div className="mt-3 text-[11px] bg-[#FAF7F2] border border-[#E5D9C8] rounded-lg px-2.5 py-1.5 text-[#6B5D52] flex items-center justify-between">
-                <span>@nadiafreitasnumerologia</span>
+                <span>{BRAND.socialHandle}</span>
                 <span className="w-2 h-2 rounded-full bg-[#6E7363]" title="Estúdio Online" />
               </div>
             </div>
@@ -1335,16 +1336,16 @@ export default function App() {
             <div className="rounded-xl bg-[#FAF7F2] border border-[#E5D9C8] p-3">
               <p className="text-[11px] font-medium text-[#3A2C22] flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5 text-[#A8844A]" />
-                Checkout Bio Kiwify
+                Checkout da Bio
               </p>
               <p className="text-[11px] text-[#75675B] mt-1 truncate">
-                pay.kiwify.com.br/9OUR08V
+                {CHECKOUT_DISPLAY}
               </p>
               <button
                 type="button"
                 onClick={() => {
-                  copyTextSafely('https://pay.kiwify.com.br/9OUR08V');
-                  showToast('Link da bio Kiwify copiado para envio.');
+                  copyTextSafely(BRAND.checkoutUrl);
+                  showToast('Link de checkout da bio copiado para envio.');
                 }}
                 className="mt-2 w-full text-[11px] py-1.5 px-2 rounded-lg bg-[#EFE7DA] hover:bg-[#E5D9C8] text-[#3A2C22] font-medium flex items-center justify-center gap-1.5 transition"
               >
@@ -1398,13 +1399,13 @@ export default function App() {
               <div className="space-y-1.5">
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-white border border-[#E5D9C8] text-[#8B6B38]">
                   <Sparkles className="w-3.5 h-3.5" />
-                  Propósito do Perfil • @nadiafreitasnumerologia
+                  Propósito do Perfil • {BRAND.socialHandle}
                 </span>
                 <h3 className="text-lg sm:text-xl font-semibold text-[#3A2C22]">
-                  “Você repete padrões? Sabe quais? Descubra o que precisa mudar!”
+                  “{BRAND.tagline}”
                 </h3>
                 <p className="text-sm text-[#6B5D52]">
-                  Consultas individuais 100% online (Numerologia, Tarot e Mesa Radiônica) + agenda de ativações presenciais em shoppings (ex.: Hector Albertazzi — JK e Ibirapuera).
+                  {BRAND.serviceSummary}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 shrink-0">
@@ -1832,7 +1833,7 @@ export default function App() {
                   {/* Self-view pip */}
                   <div className="absolute bottom-3 right-3 px-3 py-2 rounded-xl bg-[#1A130F]/85 border border-[#524033] text-[11px] text-[#E5D9C8] flex items-center gap-2">
                     <span className={`w-2 h-2 rounded-full ${camOn ? 'bg-emerald-400' : 'bg-rose-400'}`} />
-                    <span>Nádia Freitas ({camOn ? 'Câmera ativa' : 'Câmera off'})</span>
+                    <span>{BRAND.practitionerName} ({camOn ? 'Câmera ativa' : 'Câmera off'})</span>
                   </div>
                 </div>
 
@@ -2909,12 +2910,12 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => {
-                              copyTextSafely('https://pay.kiwify.com.br/9OUR08V');
-                              showToast('Link Kiwify de inscrição copiado.');
+                              copyTextSafely(BRAND.checkoutUrl);
+                              showToast('Link de inscrição copiado.');
                             }}
                             className="px-3 py-2 rounded-xl bg-[#F4EFE6] hover:bg-[#E5D9C8] text-[#3A2C22] text-xs font-medium inline-flex items-center gap-1"
                           >
-                            <ExternalLink className="w-3.5 h-3.5" /> Link Kiwify
+                            <ExternalLink className="w-3.5 h-3.5" /> Link de inscrição
                           </button>
                         </div>
                       </div>
@@ -3073,12 +3074,12 @@ export default function App() {
                     onChange={(e) =>
                       setAptForm((p) => ({
                         ...p,
-                        paymentSource: e.target.value as 'Kiwify' | 'Pix Direto',
+                        paymentSource: e.target.value as PaymentSource,
                       }))
                     }
                     className="w-full rounded-xl border border-[#D8CBB8] bg-[#FAF7F2] px-3 py-2 text-sm"
                   >
-                    <option value="Kiwify">Kiwify</option>
+                    <option value={BRAND.primaryPaymentSource}>{BRAND.primaryPaymentSource}</option>
                     <option value="Pix Direto">Pix Direto</option>
                   </select>
                 </div>
